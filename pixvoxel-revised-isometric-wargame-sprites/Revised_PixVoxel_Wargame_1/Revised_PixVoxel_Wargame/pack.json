@@ -1,0 +1,8 @@
+{
+  maxWidth: 2048,
+  maxHeight: 2048,
+  ignoreBlankImages: false,
+  stripWhitespaceX: true,
+  stripWhitespaceY: true,
+  fast: true
+}

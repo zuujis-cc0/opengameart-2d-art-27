@@ -1,0 +1,112 @@
+PALETTE INFO
+
+You may want to use an alternate set of palettes for your game,
+to add an additional color scheme to the existing eight, or to
+change an existing one, i.e. if white armies shouldn't consist
+of aliens whose weapons shoot green fire, you can change that.
+The images in PixVoxel_Wargame/standing_frames and
+PixVoxel_Wargame/animation_frames are indexed-palette PNG files.
+They store a palette once, and then each pixel is represented
+by a single index between 0 and 255 that refers to a color in
+the palette. In various image editors, it is possible to copy
+the palette of one indexed image into the palette of another.
+That's why the PixVoxel_Wargame/palettes directory has the 8
+existing palettes used here: so you can edit a palette and
+possibly use it to recolor existing images. It may be easier
+for some games to do this with a shader that reads, say, the
+red channel from an image and uses that as an index into a
+palette to find the real color. The images in the folder
+PixVoxel_Wargame/blank_palette are meant for exactly that.
+Red 0 (or blue 0, or green 0) in those images corresponds to
+index 0 (transparent), red 149 corresponds to the color used
+for mud and grime, etc.
+
+Now, here's the rough meanings of what editing a pixel
+in the palettes will change.
+
+The color names here are in reverse order from how they
+appear in the palette, and there are 4 levels of shading
+for most colors. To get the correct location in the palette,
+take 253, subtract 4 times the number given (such as 9 for
+skin color), and that gives you the x-position of the pixel
+with the lightest shading for that color. To its left, there
+should be the 3 darker shadings of that same color, and then
+it switches to another color.
+
+//0 tires, treads contrast
+//1 tires, treads
+//2 doors paint (dark) contrast
+//3 doors paint (dark)
+//4 main paint (mid) contrast
+//5 main paint (mid)
+//6 hair contrast
+//7 hair
+//8 skin contrast (lips, ears)
+//9 skin
+//10 eyes shine
+//11 eyes
+//12 exposed metal contrast
+//13 exposed metal
+//14 gun peripheral
+//15 gun barrel
+//16 inner shadow
+//17 smoke (different for army 1)
+//18 yellow fire (green for army 1)
+//19 orange fire (green for army 1)
+//20 sparks (different for army 1)
+//21 glow frame 0
+//22 glow frame 1
+//23 glow frame 2
+//24 glow frame 3
+//25 shadow
+//26 mud, wood
+//27 water
+//28 cockpit paint (gray) contrast
+//29 cockpit paint (gray)
+//30 helmet paint (bold) contrast
+//31 helmet paint (bold)
+//32 alternate paint (some very different color) contrast
+//33 alternate paint (some very different color)
+//34 gore (green for army 1)
+//35 glass
+//36 rotor frame 0 contrast
+//37 rotor frame 0
+//38 rotor frame 1 contrast
+//39 rotor frame 1
+//40 unused
+//41 always green contrast
+//42 always green
+//43 always brown contrast
+//44 always brown
+//45 always tan contrast
+//46 always tan
+//47 always black contrast
+//48 always black
+//49 always white contrast
+//50 always white
+//51 always red contrast
+//52 always red
+//53 always violet contrast
+//54 always violet
+//55 always gold
+//56 always silver
+//57 unused
+//58 unused
+//59 unused
+//60 unused
+//61 total transparent
+//62 unused
+//63 unused
+
+There is also a palette provided for all of the
+terrain, and the numbers mean something completely different
+in that. Thankfully, it is organized into groups of 16, which
+are visually obvious in the image, and changing, say, all 16
+bright-yellow pixels at the left of the image will affect
+the Custom3 images but not any other terrain (no other terrain
+images use those originally-bright-yellow colors). Some of the
+heavily shaded colors in the 16 may be hard to distinguish
+from their neighbors, but since they're always in groups of
+four with the lightest at the right, it should be easy to
+figure out which belongs to what terrain.
+
